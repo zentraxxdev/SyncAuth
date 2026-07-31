@@ -1,0 +1,557 @@
+# ========================================== #
+#      SyncAuth Plugin Configuration (v1.4)  #
+# ========================================== #
+
+# Primary Plugin Language
+# Available languages: "en" (English), "tr" (Turkish), "de" (German), "es" (Spanish), "fr" (French)
+language: "en"
+
+discord:
+  bot-token: "YOUR_BOT_TOKEN_HERE"
+  guild-id: "YOUR_GUILD_ID_HERE"
+  panel-channel-id: "YOUR_CHANNEL_ID_HERE"
+  audit-log-channel-id: "YOUR_LOG_CHANNEL_ID_HERE"
+  
+  # Bot Activity Status (Placeholders: %online%, %max%)
+  bot-activity: "Playing: %online%/%max% Players"
+  
+  # Automatically Sync Discord Guild Nickname to Minecraft Username
+  sync-nickname: true
+  
+  # Send 1-Click Direct Message (DM) Verification Button to player on join
+  send-dm-on-join: true
+
+# Security & 2FA Settings
+security:
+  # Verification code & DM timeout in seconds (Default: 120 seconds = 2 minutes)
+  code-expiration-seconds: 120
+  freeze-player: true
+  
+  # Remember IP address for X days. Same IP skips 2FA login.
+  # Set to 0 to require 2FA on every login.
+  remember-ip-days: 7
+  
+  title-on-join:
+    enabled: true
+  chat-reminder-interval-seconds: 10
+
+# Link Reward System
+rewards:
+  enabled: true
+  commands:
+    - "eco give %player% 5000"
+    - "give %player% diamond 3"
+  message: "&a&l[REWARD] &7Your account linking rewards have been granted!"
+
+# LuckPerms Role Synchronization
+# Format: "DISCORD_ROLE_ID": "LUCKPERMS_GROUP_NAME"
+role-sync:
+  enabled: true
+  roles:
+    "123456789012345678": "vip"
+    "876543210987654321": "mvp"
+
+# ========================================== #
+#     MULTI-LANGUAGE TRANSLATION PACKS       #
+# ========================================== #
+messages:
+  # ----------------------------------------------------
+  # ENGLISH (en) - DEFAULT
+  # ----------------------------------------------------
+  en:
+    prefix: "&8[&bSyncAuth&8] &r"
+    
+    # Discord Verification Embed Panel
+    panel-title: "🔐 **Minecraft Account Verification & 2FA**"
+    panel-description: |
+      Welcome to the **Server Verification Portal**!
+      
+      Use the buttons below to interact with your Minecraft account:
+      • **🔗 Link Account**: Link your Minecraft account using `/link` code.
+      • **🔐 Toggle 2FA**: Enable or disable 2FA security for your account.
+      • **✅ Login 2FA**: Authenticate your active Minecraft login session.
+    button-link: "Link Account"
+    button-toggle-2fa: "Toggle 2FA"
+    button-login-2fa: "Login 2FA"
+    
+    # Chest GUI Menu (/link or /hesapesle)
+    gui-title: "&8◆ &f&lACCOUNT LINKING &8| &b&l2FA &8◆"
+    gui-link-name: "&a&l◆ LINK ACCOUNT"
+    gui-link-lore:
+      - "&7• LINK DISCORD ACCOUNT"
+      - "&7• WITH MINECRAFT ACCOUNT."
+      - ""
+      - "&e➥ CLICK TO GET CODE!"
+    gui-status-name: "&f&l◆ STATUS"
+    gui-status-linked: "&7• &a✔ LINKED"
+    gui-status-unlinked: "&7• &c✘ NOT LINKED"
+    gui-2fa-name: "&b&l◆ ENABLE 2FA"
+    gui-2fa-locked-lore:
+      - "&7• LINK ACCOUNT"
+      - "&7• FIRST."
+      - ""
+      - "&c🔒 LOCKED"
+    gui-2fa-active-lore:
+      - "&7• 2FA SECURITY"
+      - "&7• CURRENTLY ACTIVE."
+      - ""
+      - "&c➥ CLICK TO DISABLE!"
+    gui-2fa-inactive-lore:
+      - "&7• ENABLE 2FA"
+      - "&7• SECURITY."
+      - ""
+      - "&a➥ CLICK TO ENABLE!"
+
+    # In-game titles & chat prompts
+    title-on-join: "&c&l2FA REQUIRED"
+    subtitle-on-join: "&eCheck Discord DM or type &f/2fa verify <code>"
+    
+    join-security-warning: |
+      &c&m----------------------------------------------------
+        &c&l⚠ ACCOUNT SECURITY ⚠
+
+        &7YOUR ACCOUNT IS &c&lNOT LINKED &7AND &c&l2FA IS INACTIVE!
+        &7TO PROTECT YOUR ACCOUNT FROM STEALING
+        &7TYPE &e&l/LINK &7TO VERIFY NOW!
+      &c&m----------------------------------------------------
+    
+    link-code-message: |
+      &8&m----------------------------------------------------
+        &b&l◆ VERIFICATION CODE ◆
+
+        &f&l%code%
+
+        &7ENTER THIS CODE IN THE &b&lDISCORD &7BOT
+        &7VERIFICATION MODAL (%seconds%s valid).
+      &8&m----------------------------------------------------
+
+    link-success: "&aSuccessfully linked your Minecraft account to Discord user &e%discord_user%&a!"
+    link-already-linked: "&cThis Minecraft account is already linked to a Discord user."
+    link-code-invalid: "&cInvalid or expired linking code. Please type &e/link &cto generate a new code."
+    
+    2fa-enabled: "&a2FA security has been &eENABLED &afor your account."
+    2fa-disabled: "&c2FA security has been &eDISABLED &cfor your account."
+    2fa-must-link: "&cYou must link your Discord account before configuring 2FA! Use &e/link&c."
+    2fa-login-code-prompt: "&c&l[2FA] &7Your session code is: &e&l%code%&7. Enter it via Discord &b[Login 2FA]&7, check DM, or type &e/2fa verify %code%&7."
+    2fa-success: "&a2FA authentication successful! Enjoy your game."
+    2fa-ip-remembered: "&a2FA bypassed automatically (Recognized IP Address)."
+    2fa-invalid-code: "&cInvalid or expired 2FA code. Please try again."
+    2fa-not-required: "&cYou do not have a pending 2FA login session."
+    
+    # Discord DM & Audit Embed Translations
+    dm-verify-title: "🔐 **Minecraft 2FA Verification Request**"
+    dm-verify-desc: "A login session has been initiated for your Minecraft account.\n\nYour 2FA Login Code is: **`%code%`**\nClick the button below to verify your session instantly."
+    dm-verify-button: "✅ Verify Login"
+    
+    audit-link-title: "🔗 Account Linked"
+    audit-link-desc: "User **%user%** linked their Discord account to Minecraft UUID `%uuid%`."
+    audit-2fa-toggle-title: "🔐 2FA Status Changed"
+    audit-2fa-toggle-desc: "User **%user%** set 2FA status to: **%status%**."
+    audit-2fa-ip-title: "✅ 2FA IP Recognized"
+    audit-2fa-ip-desc: "Player **%player%** logged in automatically via recognized IP (%ip%)."
+    audit-2fa-success-title: "✅ 2FA Login Success"
+    audit-2fa-success-desc: "Player **%player%** successfully completed 2FA login verification.\nIP: `%ip%`"
+    audit-2fa-failed-title: "⚠️ Failed 2FA Login Attempt"
+    audit-2fa-failed-desc: "Invalid 2FA code entered for player **%player%**.\nIP: `%ip%`"
+
+    unlinked-success: "&aSuccessfully unlinked player &e%player%&a."
+    player-not-found: "&cPlayer not found or never joined."
+    no-permission: "&cYou do not have permission to execute this command."
+    reloaded: "&aConfiguration and Discord Bot successfully reloaded."
+
+  # ----------------------------------------------------
+  # TURKISH (tr)
+  # ----------------------------------------------------
+  tr:
+    prefix: "&8[&bSyncAuth&8] &r"
+    panel-title: "🔐 **Minecraft Hesap Doğrulama & 2FA**"
+    panel-description: |
+      **Sunucu Doğrulama Portalı**'na Hoş Geldiniz!
+      
+      Minecraft hesabınızla etkileşim kurmak için aşağıdaki butonları kullanın:
+      • **🔗 Hesap Eşle**: Oyunda `/hesapesle` yazarak aldığınız kod ile hesabınızı bağlayın.
+      • **🔐 2FA Etkinleştir/Kapat**: İki faktörlü doğrulamayı açın veya kapatın.
+      • **✅ Giriş 2FA**: Aktif Minecraft giriş oturumunuzu onaylayın.
+    button-link: "Hesap Eşle"
+    button-toggle-2fa: "2FA Aç/Kapat"
+    button-login-2fa: "Giriş 2FA"
+    
+    gui-title: "&8◆ &f&lHESAP EŞLEME &8| &b&l2FA &8◆"
+    gui-link-name: "&a&l◆ HESAP EŞLE"
+    gui-link-lore:
+      - "&7• DISCORD HESABINI"
+      - "&7• MINECRAFT HESABINLA"
+      - "&7• EŞLEŞTİR."
+      - ""
+      - "&e➥ TIKLA VE KOD AL!"
+    gui-status-name: "&f&l◆ DURUM"
+    gui-status-linked: "&7• &a✔ EŞLEŞTİRİLDİ"
+    gui-status-unlinked: "&7• &c✘ EŞLEŞTİRİLMEDİ"
+    gui-2fa-name: "&b&l◆ 2FA ETKİNLEŞTİR"
+    gui-2fa-locked-lore:
+      - "&7• ÖNCE HESAP"
+      - "&7• EŞLEMEN GEREKİYOR."
+      - ""
+      - "&c🔒 KİLİTLİ"
+    gui-2fa-active-lore:
+      - "&7• 2FA GÜVENLİĞİ"
+      - "&7• ŞU ANDA AKTİF."
+      - ""
+      - "&c➥ TIKLA VE KAPAT!"
+    gui-2fa-inactive-lore:
+      - "&7• 2FA GÜVENLİĞİNİ"
+      - "&7• ETKİNLEŞTİRMEK İÇİN TIKLA."
+      - ""
+      - "&a➥ TIKLA VE AÇ!"
+
+    title-on-join: "&c&l2FA DOĞRULAMA GEREKLİ"
+    subtitle-on-join: "&eDiscord DM'nizi kontrol edin veya &f/2fa verify <code> &eyazın"
+    
+    join-security-warning: |
+      &c&m----------------------------------------------------
+        &c&l⚠ HESAP GÜVENLİĞİ ⚠
+
+        &7HESABIN &c&lEŞLENMEDİ &7VE &c&l2FA AKTİF DEĞİL!
+        &7HESABINI ÇALINMA RİSKİNE KARŞI
+        &7KORUMAK İÇİN &e&l/HESAPESLE &7YAZ!
+      &c&m----------------------------------------------------
+    
+    link-code-message: |
+      &8&m----------------------------------------------------
+        &b&l◆ DOĞRULAMA KODU ◆
+
+        &f&l%code%
+
+        &7BU KODU &b&lDISCORD &7BOTUNDAKİ
+        &7MENÜYE GİREREK DOĞRULA (%seconds%sn geçerli).
+      &8&m----------------------------------------------------
+
+    link-success: "&aMinecraft hesabınız &e%discord_user% &aDiscord hesabına başarıyla bağlandı!"
+    link-already-linked: "&cBu Minecraft hesabı zaten bir Discord hesabına bağlı."
+    link-code-invalid: "&cGeçersiz veya süresi dolmuş kod. Yeni kod almak için &e/hesapesle &cyazın."
+    
+    2fa-enabled: "&a2FA güvenliği hesabınız için &eETKİNLEŞTİRİLDİ&a."
+    2fa-disabled: "&c2FA güvenliği hesabınız için &eDEVRE DİŞİ BIKARILDI&c."
+    2fa-must-link: "&c2FA ayarlarını değiştirmeden önce Discord hesabınızı bağlamalısınız! Komut: &e/hesapesle&c."
+    2fa-login-code-prompt: "&c&l[2FA] &7Giriş kodunuz: &e&l%code%&7. Discord &b[Giriş 2FA]&7 butonuna tıklayın, DM'nizi onaylayın veya &e/2fa verify %code% &7yazın."
+    2fa-success: "&a2FA doğrulaması başarılı! İyi oyunlar."
+    2fa-ip-remembered: "&a2FA otomatik olarak geçildi (Tanınan IP Adresi)."
+    2fa-invalid-code: "&cGeçersiz veya süresi dolmuş 2FA kodu. Lütfen tekrar deneyin."
+    2fa-not-required: "&cŞu anda doğrulama bekleyen bir 2FA oturumunuz yok."
+    
+    dm-verify-title: "🔐 **Minecraft 2FA Giriş Doğrulama İsteği**"
+    dm-verify-desc: "Minecraft hesabınız için bir giriş oturumu başlatıldı.\n\n2FA Giriş Kodunuz: **`%code%`**\nOyundaki kilidinizi anında kaldırmak için aşağıdaki butona tıklayın."
+    dm-verify-button: "✅ Girişi Doğrula"
+    
+    audit-link-title: "🔗 Hesap Bağlandı"
+    audit-link-desc: "Kullanıcı **%user%** Discord hesabını Minecraft UUID `%uuid%` ile bağladı."
+    audit-2fa-toggle-title: "🔐 2FA Durumu Değiştirildi"
+    audit-2fa-toggle-desc: "Kullanıcı **%user%** 2FA korumasını: **%status%** yaptı."
+    audit-2fa-ip-title: "✅ 2FA IP Adresi Tanındı"
+    audit-2fa-ip-desc: "Oyuncu **%player%** tanınan IP adresi (%ip%) üzerinden otomatik giriş yaptı."
+    audit-2fa-success-title: "✅ 2FA Girişi Başarılı"
+    audit-2fa-success-desc: "Oyuncu **%player%** 2FA doğrulamasını başarıyla tamamladı.\nIP: `%ip%`"
+    audit-2fa-failed-title: "⚠️ Hatalı 2FA Giriş Denemesi"
+    audit-2fa-failed-desc: "Oyuncu **%player%** için hatalı 2FA kodu girildi.\nIP: `%ip%`"
+
+    unlinked-success: "&e%player% &aadlı oyuncunun Discord bağı başarıyla kaldırıldı."
+    player-not-found: "&cOyuncu bulunamadı veya daha önce sunucuya katılmadı."
+    no-permission: "&cBu komutu kullanmak için yetkiniz yok."
+    reloaded: "&aKonfigürasyon ve Discord Botu başarıyla yeniden yüklendi."
+
+  # ----------------------------------------------------
+  # GERMAN (de)
+  # ----------------------------------------------------
+  de:
+    prefix: "&8[&bSyncAuth&8] &r"
+    panel-title: "🔐 **Minecraft Kontoverifizierung & 2FA**"
+    panel-description: |
+      Willkommen beim **Server-Verifizierungsportal**!
+      
+      Nutze die Buttons unten, um dein Minecraft-Konto zu verwalten:
+      • **🔗 Konto verknüpfen**: Verknüpfe dein Konto mit dem `/link`-Code.
+      • **🔐 2FA Umschalten**: Aktiviere oder deaktiviere den 2FA-Schutz.
+      • **✅ 2FA Login**: Bestätige deine aktive Login-Sitzung.
+    button-link: "Konto verknüpfen"
+    button-toggle-2fa: "2FA Umschalten"
+    button-login-2fa: "2FA Login"
+    
+    gui-title: "&8◆ &f&lKONTO VERKNÜPFUNG &8| &b&l2FA &8◆"
+    gui-link-name: "&a&l◆ KONTO VERKNÜPFEN"
+    gui-link-lore:
+      - "&7• DISCORD-KONTO VERKNÜPFEN"
+      - "&7• MIT MINECRAFT-KONTO."
+      - ""
+      - "&e➥ KLICKE FÜR CODE!"
+    gui-status-name: "&f&l◆ STATUS"
+    gui-status-linked: "&7• &a✔ VERKNÜPFT"
+    gui-status-unlinked: "&7• &c✘ NICHT VERKNÜPFT"
+    gui-2fa-name: "&b&l◆ 2FA AKTIVIEREN"
+    gui-2fa-locked-lore:
+      - "&7• ZUERST KONTO"
+      - "&7• VERKNÜPFEN."
+      - ""
+      - "&c🔒 GESPERRT"
+    gui-2fa-active-lore:
+      - "&7• 2FA-SCHUTZ"
+      - "&7• DERZEIT AKTIV."
+      - ""
+      - "&c➥ KLICKE ZUM DEAKTIVIEREN!"
+    gui-2fa-inactive-lore:
+      - "&7• 2FA-SCHUTZ"
+      - "&7• AKTIVIEREN."
+      - ""
+      - "&a➥ KLICKE ZUM AKTIVIEREN!"
+
+    title-on-join: "&c&l2FA ERFORDERLICH"
+    subtitle-on-join: "&ePrüfe Discord DM oder gib &f/2fa verify <code> &eein"
+    
+    join-security-warning: |
+      &c&m----------------------------------------------------
+        &c&l⚠ KONTO-SICHERHEIT ⚠
+
+        &7DEIN KONTO IST &c&lNICHT VERKNÜPFT &7UND &c&l2FA IST INAKTIV!
+        &7UM DEIN KONTO VOR DIEBSTAHL ZU SCHÜTZEN
+        &7GIB &e&l/LINK &7EIN!
+      &c&m----------------------------------------------------
+    
+    link-code-message: |
+      &8&m----------------------------------------------------
+        &b&l◆ VERIFIZIERUNGS-CODE ◆
+
+        &f&l%code%
+
+        &7GIB DIESEN CODE IM &b&lDISCORD &7BOT-MODAL EIN
+        &7(Gültig für %seconds%s).
+      &8&m----------------------------------------------------
+
+    link-success: "&aMinecraft-Konto erfolgreich mit Discord-User &e%discord_user% &averknüpft!"
+    link-already-linked: "&cDieses Minecraft-Konto ist bereits verknüpft."
+    link-code-invalid: "&cUngültiger oder abgelaufener Code. Gib &e/link &cein."
+    
+    2fa-enabled: "&a2FA-Schutz wurde &eAKTIVIERT&a."
+    2fa-disabled: "&c2FA-Schutz wurde &eDEAKTIVIERT&c."
+    2fa-must-link: "&cDu musst zuerst dein Discord-Konto verknüpfen! Nutze &e/link&c."
+    2fa-login-code-prompt: "&c&l[2FA] &7Dein Login-Code: &e&l%code%&7. Bestätige per Discord DM oder &e/2fa verify %code%&7."
+    2fa-success: "&a2FA-Verifizierung erfolgreich! Viel Spaß beim Spielen."
+    2fa-ip-remembered: "&a2FA automatisch übersprungen (Bekannte IP-Adresse)."
+    2fa-invalid-code: "&cUngültiger 2FA-Code. Bitte versuche es erneut."
+    2fa-not-required: "&cKeine ausstehende 2FA-Sitzung."
+    
+    dm-verify-title: "🔐 **Minecraft 2FA Login-Anfrage**"
+    dm-verify-desc: "Eine Login-Sitzung für dein Minecraft-Konto wurde gestartet.\n\nDein Code: **`%code%`**\nKlicke unten, um dich zu verifizieren."
+    dm-verify-button: "✅ Login Bestätigen"
+    
+    audit-link-title: "🔗 Konto Verknüpft"
+    audit-link-desc: "Benutzer **%user%** hat Discord mit Minecraft-UUID `%uuid%` verknüpft."
+    audit-2fa-toggle-title: "🔐 2FA Status Geändert"
+    audit-2fa-toggle-desc: "Benutzer **%user%** hat 2FA auf **%status%** gesetzt."
+    audit-2fa-ip-title: "✅ 2FA IP Erkannt"
+    audit-2fa-ip-desc: "Spieler **%player%** automatisch über bekannte IP (%ip%) eingeloggt."
+    audit-2fa-success-title: "✅ 2FA Login Erfolgreich"
+    audit-2fa-success-desc: "Spieler **%player%** hat 2FA erfolgreich abgeschlossen.\nIP: `%ip%`"
+    audit-2fa-failed-title: "⚠️ 2FA Login Fehlgeschlagen"
+    audit-2fa-failed-desc: "Falscher 2FA-Code für Spieler **%player%**.\nIP: `%ip%`"
+
+    unlinked-success: "&aVerknüpfung von &e%player% &aerfolgreich aufgehoben."
+    player-not-found: "&cSpieler nicht gefunden."
+    no-permission: "&cKeine Berechtigung."
+    reloaded: "&aKonfiguration und Discord-Bot erfolgreich neu geladen."
+
+  # ----------------------------------------------------
+  # SPANISH (es)
+  # ----------------------------------------------------
+  es:
+    prefix: "&8[&bSyncAuth&8] &r"
+    panel-title: "🔐 **Verificación de Cuenta y 2FA de Minecraft**"
+    panel-description: |
+      ¡Bienvenido al **Portal de Verificación del Servidor**!
+      
+      Usa los botones de abajo para interactuar con tu cuenta:
+      • **🔗 Vincular Cuenta**: Vincula tu cuenta usando el código `/link`.
+      • **🔐 Alternar 2FA**: Activa o desactiva la seguridad 2FA.
+      • **✅ Login 2FA**: Autentica tu sesión de inicio en Minecraft.
+    button-link: "Vincular Cuenta"
+    button-toggle-2fa: "Alternar 2FA"
+    button-login-2fa: "Login 2FA"
+    
+    gui-title: "&8◆ &f&lVINCULAR CUENTA &8| &b&l2FA &8◆"
+    gui-link-name: "&a&l◆ VINCULAR CUENTA"
+    gui-link-lore:
+      - "&7• VINCULA TU CUENTA DE DISCORD"
+      - "&7• CON TU CUENTA DE MINECRAFT."
+      - ""
+      - "&e➥ ¡HAZ CLIC PARA OBTENER CÓDIGO!"
+    gui-status-name: "&f&l◆ ESTADO"
+    gui-status-linked: "&7• &a✔ VINCULADO"
+    gui-status-unlinked: "&7• &c✘ NO VINCULADO"
+    gui-2fa-name: "&b&l◆ ACTIVAR 2FA"
+    gui-2fa-locked-lore:
+      - "&7• PRIMERO VINCULA"
+      - "&7• TU CUENTA."
+      - ""
+      - "&c🔒 BLOQUEADO"
+    gui-2fa-active-lore:
+      - "&7• SEGURIDAD 2FA"
+      - "&7• ACTUALMENTE ACTIVA."
+      - ""
+      - "&c➥ ¡HAZ CLIC PARA DESACTIVAR!"
+    gui-2fa-inactive-lore:
+      - "&7• ACTIVAR SEGURIDAD"
+      - "&7• 2FA."
+      - ""
+      - "&a➥ ¡HAZ CLIC PARA ACTIVAR!"
+
+    title-on-join: "&c&l2FA REQUERIDO"
+    subtitle-on-join: "&eRevisa el DM de Discord o escribe &f/2fa verify <code>"
+    
+    join-security-warning: |
+      &c&m----------------------------------------------------
+        &c&l⚠ SEGURIDAD DE LA CUENTA ⚠
+
+        &7¡TU CUENTA &c&lNO ESTÁ VINCULADA &7Y EL &c&l2FA ESTÁ INACTIVO!
+        &7PARA PROTEGER TU CUENTA CONTRA ROBOS
+        &7¡ESCRIBE &e&l/LINK &7PARA VERIFICAR AHORA!
+      &c&m----------------------------------------------------
+    
+    link-code-message: |
+      &8&m----------------------------------------------------
+        &b&l◆ CÓDIGO DE VERIFICACIÓN ◆
+
+        &f&l%code%
+
+        &7INGRESA ESTE CÓDIGO EN EL BOT DE &b&lDISCORD
+        &7(Válido por %seconds%s).
+      &8&m----------------------------------------------------
+
+    link-success: "&a¡Cuenta de Minecraft vinculada con éxito al usuario de Discord &e%discord_user%&a!"
+    link-already-linked: "&cEsta cuenta de Minecraft ya está vinculada a un usuario de Discord."
+    link-code-invalid: "&cCódigo inválido o expirado. Escribe &e/link &cpara generar uno nuevo."
+    
+    2fa-enabled: "&aLa seguridad 2FA ha sido &eACTIVADA &apara tu cuenta."
+    2fa-disabled: "&aLa seguridad 2FA ha sido &eDESACTIVADA &apara tu cuenta."
+    2fa-must-link: "&c¡Debes vincular tu cuenta de Discord antes de configurar 2FA! Usa &e/link&c."
+    2fa-login-code-prompt: "&c&l[2FA] &7Tu código de sesión es: &e&l%code%&7. Confirma por DM de Discord o escribe &e/2fa verify %code%&7."
+    2fa-success: "&a¡Autenticación 2FA exitosa! Disfruta del juego."
+    2fa-ip-remembered: "&a2FA omitido automáticamente (IP Reconocida)."
+    2fa-invalid-code: "&cCódigo 2FA inválido o expirado. Inténtalo de nuevo."
+    2fa-not-required: "&cNo tienes una sesión de inicio 2FA pendiente."
+    
+    dm-verify-title: "🔐 **Solicitud de Verificación 2FA de Minecraft**"
+    dm-verify-desc: "Se ha iniciado una sesión para tu cuenta de Minecraft.\n\nTu código 2FA: **`%code%`**\nHaz clic abajo para verificar tu sesión."
+    dm-verify-button: "✅ Confirmar Inicio de Sesión"
+    
+    audit-link-title: "🔗 Cuenta Vinculada"
+    audit-link-desc: "El usuario **%user%** vinculó su Discord con UUID de Minecraft `%uuid%`."
+    audit-2fa-toggle-title: "🔐 Estado de 2FA Cambiado"
+    audit-2fa-toggle-desc: "El usuario **%user%** cambió el 2FA a: **%status%**."
+    audit-2fa-ip-title: "✅ IP 2FA Reconocida"
+    audit-2fa-ip-desc: "Jugador **%player%** inició sesión automáticamente mediante IP reconocida (%ip%)."
+    audit-2fa-success-title: "✅ Login 2FA Exitoso"
+    audit-2fa-success-desc: "El jugador **%player%** completó con éxito el 2FA.\nIP: `%ip%`"
+    audit-2fa-failed-title: "⚠️ Intento de Login 2FA Fallido"
+    audit-2fa-failed-desc: "Código 2FA incorrecto ingresado para **%player%**.\nIP: `%ip%`"
+
+    unlinked-success: "&aCuenta de &e%player% &adesvinculada con éxito."
+    player-not-found: "&cJugador no encontrado."
+    no-permission: "&cNo tienes permiso para ejecutar este comando."
+    reloaded: "&aConfiguración y Bot de Discord recargados con éxito."
+
+  # ----------------------------------------------------
+  # FRENCH (fr)
+  # ----------------------------------------------------
+  fr:
+    prefix: "&8[&bSyncAuth&8] &r"
+    panel-title: "🔐 **Vérification de Compte et 2FA Minecraft**"
+    panel-description: |
+      Bienvenue sur le **Portail de Vérification du Serveur** !
+      
+      Utilisez les boutons ci-dessous pour gérer votre compte :
+      • **🔗 Lier le Compte**: Liez votre compte avec le code `/link`.
+      • **🔐 Basculer la 2FA**: Activez ou désactivez la sécurité 2FA.
+      • **✅ Login 2FA**: Authentifiez votre session de jeu active.
+    button-link: "Lier le Compte"
+    button-toggle-2fa: "Basculer la 2FA"
+    button-login-2fa: "Login 2FA"
+    
+    gui-title: "&8◆ &f&lLIAISON DE COMPTE &8| &b&l2FA &8◆"
+    gui-link-name: "&a&l◆ LIER LE COMPTE"
+    gui-link-lore:
+      - "&7• LIEZ VOTRE COMPTE DISCORD"
+      - "&7• AVEC VOTRE COMPTE MINECRAFT."
+      - ""
+      - "&e➥ CLIQUEZ POUR OBTENIR UN CODE !"
+    gui-status-name: "&f&l◆ STATUT"
+    gui-status-linked: "&7• &a✔ LIÉ"
+    gui-status-unlinked: "&7• &c✘ NON LIÉ"
+    gui-2fa-name: "&b&l◆ ACTIVER LA 2FA"
+    gui-2fa-locked-lore:
+      - "&7• LIEZ VOTRE COMPTE"
+      - "&7• D'ABORD."
+      - ""
+      - "&c🔒 VERROUILLÉ"
+    gui-2fa-active-lore:
+      - "&7• SÉCURITÉ 2FA"
+      - "&7• ACTUELLEMENT ACTIVE."
+      - ""
+      - "&c➥ CLIQUEZ POUR DÉSACTIVER !"
+    gui-2fa-inactive-lore:
+      - "&7• ACTIVER LA SÉCURITÉ"
+      - "&7• 2FA."
+      - ""
+      - "&a➥ CLIQUEZ POUR ACTIVER !"
+
+    title-on-join: "&c&l2FA REQUISE"
+    subtitle-on-join: "&eVérifiez vos DM Discord ou tapez &f/2fa verify <code>"
+    
+    join-security-warning: |
+      &c&m----------------------------------------------------
+        &c&l⚠ SÉCURITÉ DU COMPTE ⚠
+
+        &7VOTRE COMPTE N'EST &c&lPAS LIÉ &7ET LA &c&l2FA EST INACTIVE !
+        &7POUR PROTÉGER VOTRE COMPTE CONTRE LE VOL
+        &7TAPEZ &e&l/LINK &7POUR VOUS VÉRIFIER !
+      &c&m----------------------------------------------------
+    
+    link-code-message: |
+      &8&m----------------------------------------------------
+        &b&l◆ CODE DE VÉRIFICATION ◆
+
+        &f&l%code%
+
+        &7ENTREZ CE CODE DANS LE BOT &b&lDISCORD
+        &7(Valide pendant %seconds%s).
+      &8&m----------------------------------------------------
+
+    link-success: "&aCompte Minecraft lié avec succès à l'utilisateur Discord &e%discord_user%&a!"
+    link-already-linked: "&cCe compte Minecraft est déjà lié à un utilisateur Discord."
+    link-code-invalid: "&cCode invalide ou expiré. Tapez &e/link &cpour en générer un nouveau."
+    
+    2fa-enabled: "&aLa sécurité 2FA a été &eACTIVÉE &apour votre compte."
+    2fa-disabled: "&cLa sécurité 2FA a été &eDÉSACTIVÉE &apour votre compte."
+    2fa-must-link: "&cVous devez lier votre compte Discord avant de configurer la 2FA ! Utilisez &e/link&c."
+    2fa-login-code-prompt: "&c&l[2FA] &7Votre code de session est : &e&l%code%&7. Confirmez par DM Discord ou tapez &e/2fa verify %code%&7."
+    2fa-success: "&aAuthentification 2FA réussie ! Bon jeu."
+    2fa-ip-remembered: "&a2FA contournée automatiquement (IP Reconnue)."
+    2fa-invalid-code: "&cCode 2FA invalide ou expiré. Veuillez réessayer."
+    2fa-not-required: "&cAucune session de connexion 2FA en attente."
+    
+    dm-verify-title: "🔐 **Demande de Vérification 2FA Minecraft**"
+    dm-verify-desc: "Une session de connexion a été démarrée pour votre compte Minecraft.\n\nVotre code : **`%code%`**\nCliquez ci-dessous pour valider votre session."
+    dm-verify-button: "✅ Valider la Connexion"
+    
+    audit-link-title: "🔗 Compte Lié"
+    audit-link-desc: "L'utilisateur **%user%** a lié son Discord à l'UUID Minecraft `%uuid%`."
+    audit-2fa-toggle-title: "🔐 Statut 2FA Modifié"
+    audit-2fa-toggle-desc: "L'utilisateur **%user%** a défini la 2FA sur : **%status%**."
+    audit-2fa-ip-title: "✅ IP 2FA Reconnue"
+    audit-2fa-ip-desc: "Le joueur **%player%** s'est connecté automatiquement via une IP reconnue (%ip%)."
+    audit-2fa-success-title: "✅ Connexion 2FA Réussie"
+    audit-2fa-success-desc: "Le joueur **%player%** a complété avec succès la vérification 2FA.\nIP: `%ip%`"
+    audit-2fa-failed-title: "⚠️ Tentative 2FA Échouée"
+    audit-2fa-failed-desc: "Code 2FA incorrect saisi pour **%player%**.\nIP: `%ip%`"
+
+    unlinked-success: "&aCompte de &e%player% &adélié avec succès."
+    player-not-found: "&cJoueur introuvable."
+    no-permission: "&cVous n'avez pas la permission d'exécuter cette commande."
+    reloaded: "&aConfiguration et Bot Discord rechargés avec succès."

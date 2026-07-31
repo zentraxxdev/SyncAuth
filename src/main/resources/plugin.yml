@@ -1,0 +1,27 @@
+name: SyncAuth
+version: '1.0.0'
+main: com.syncauth.SyncAuthPlugin
+api-version: '1.20'
+description: Advanced Minecraft to Discord Account Linking and 2FA Synchronization Plugin
+author: Antigravity
+softdepend: [LuckPerms]
+
+commands:
+  link:
+    description: Generate a code or open GUI to link your Minecraft account with Discord.
+    aliases: [hesapesle, linkaccount]
+    usage: /link
+  2fa:
+    description: Manage or verify 2FA status.
+    aliases: [twofactor]
+    usage: /2fa [toggle|status|verify <code>]
+  syncauth:
+    description: Admin commands for SyncAuth management.
+    permission: syncauth.admin
+    aliases: [syncauthadmin, discordpanel, hesapbilgi]
+    usage: /syncauth <sendpanel|reload|info|admin <2fa|unlink|nick> <player>>
+
+permissions:
+  syncauth.admin:
+    description: Access to administrative commands for SyncAuth.
+    default: op
